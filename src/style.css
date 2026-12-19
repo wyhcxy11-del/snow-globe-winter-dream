@@ -1,0 +1,560 @@
+:root { color-scheme: dark; background: #060f1c; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { overscroll-behavior: none; }
+#world { width: 100%; height: 100%; min-height: 100dvh; background: radial-gradient(ellipse at 50% 38%, #0c1f38 0%, #060f1c 68%, #030911 100%); }
+#scene { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; outline: none; }
+#scene:active { cursor: grabbing; }
+#scene:focus-visible { outline: 1px solid #8fa5bc66; outline-offset: -5px; }
+#fallback { position: fixed; inset: 0; margin: auto; width: min(80%, 32rem); height: max-content; font: 14px/1.8 system-ui, sans-serif; color: #c4d1df; text-align: center; }
+
+#winter-intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#winter-intro[data-stage="covering"], #winter-intro[data-stage="revealing"] { cursor: default; }
+#winter-intro:focus-visible { outline: 1px solid #b4c6dc55; outline-offset: -7px; }
+.intro-greeting {
+  position: absolute;
+  inset: 42% 0 auto;
+  color: #e3dac7;
+  font: 400 clamp(1rem, 1.42vw, 1.32rem)/1.35 Baskerville, "Baskerville Old Face", "Palatino Linotype", Georgia, "Songti SC", serif;
+  letter-spacing: .19em;
+  text-align: center;
+  text-shadow: 0 1px 15px #08182e;
+  opacity: var(--greeting-opacity, .76);
+  pointer-events: none;
+  padding: 0 18px;
+}
+.intro-signature {
+  position: absolute;
+  inset: calc(42% + 2.35rem) 0 auto;
+  color: #d6cbb5;
+  font: 400 clamp(.78rem, 1.05vw, .95rem)/1.4 "Songti SC", "STSong", Baskerville, Georgia, serif;
+  letter-spacing: .18em;
+  text-align: center;
+  text-shadow: 0 1px 12px #08182e;
+  opacity: calc(var(--greeting-opacity, .76) * .85);
+  pointer-events: none;
+}
+
+/* Optional whisper-subtle ambient clock & countdown HUD */
+#winter-ambient-hud {
+  position: fixed;
+  right: calc(clamp(16px, 2.4vw, 32px) + env(safe-area-inset-right, 0px));
+  top: calc(clamp(14px, 2.4vh, 26px) + env(safe-area-inset-top, 0px));
+  z-index: 15;
+  pointer-events: none;
+  padding: 9px 14px;
+  border: 1px solid #d4e2f024;
+  border-radius: 14px;
+  background: #0c1a2e7a;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e6dfd2;
+  text-align: right;
+  font-family: "Songti SC", "STSong", Baskerville, Georgia, serif;
+  animation: controls-appear .5s ease both;
+}
+#winter-ambient-hud[hidden] { display: none; }
+.hud-time {
+  font-size: 1.32rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+  line-height: 1.15;
+  color: #f4e6ca;
+}
+.hud-meta {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: .72rem;
+  letter-spacing: .10em;
+  color: #c2d2e3c9;
+}
+.hud-sep { opacity: .48; }
+
+/* Poetic ascending wish caption */
+#winter-wish-banner {
+  position: fixed;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  z-index: 18;
+  pointer-events: none;
+  max-width: min(84vw, 440px);
+  padding: 8px 20px;
+  border: 1px solid #ebd09740;
+  border-radius: 999px;
+  background: #0d1d3499;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fae8c3;
+  font: 400 .90rem/1.4 "Songti SC", "STSong", Baskerville, Georgia, serif;
+  letter-spacing: .16em;
+  text-align: center;
+  text-shadow: 0 1px 10px #06101e;
+}
+#winter-wish-banner[hidden] { display: none; }
+#winter-wish-banner.is-floating { animation: wish-float 5.1s ease-out forwards; }
+
+/* Whisper-subtle exit pill in Zen pure-display mode */
+#winter-zen-exit {
+  position: fixed;
+  right: calc(clamp(14px, 2.2vw, 28px) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(14px, 2.4vh, 26px) + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #c7d6e326;
+  border-radius: 999px;
+  background: #0d1c306e;
+  color: #e3dfd5;
+  opacity: .34;
+  font: 400 .76rem/1 "Songti SC", "STSong", SimSun, serif;
+  letter-spacing: .14em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: opacity .25s ease, background-color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#winter-zen-exit[hidden] { display: none; }
+#winter-zen-exit:hover, #winter-zen-exit:focus-visible { opacity: .94; background: #132540d4; }
+
+/* Minimal collapsible frosted-glass console dock */
+#winter-dock {
+  position: fixed;
+  right: calc(clamp(14px, 2.2vw, 30px) + env(safe-area-inset-right, 0px));
+  bottom: calc(clamp(14px, 2.6vh, 28px) + env(safe-area-inset-bottom, 0px));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  font-family: "Songti SC", "STSong", SimSun, "Noto Serif CJK SC", "PingFang SC", system-ui, serif;
+}
+#winter-dock[hidden] { display: none; }
+#winter-dock:not([hidden]) { animation: controls-appear .75s ease both; }
+
+#winter-capsule {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid #d4e2f030;
+  border-radius: 999px;
+  background: #0d1c30ba;
+  box-shadow: 0 10px 30px #040b1652, inset 0 1px 0 #ffffff14;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.capsule-divider {
+  width: 1px;
+  height: 18px;
+  background: #c7d6e326;
+}
+.winter-control {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #e6e0d4;
+  font: 400 .83rem/1 "Songti SC", "STSong", SimSun, "Noto Serif CJK SC", "PingFang SC", system-ui, serif;
+  letter-spacing: .14em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .22s ease, color .22s ease, transform .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.winter-control:hover,
+.winter-control:focus-visible,
+.capsule-menu[aria-expanded="true"] {
+  background: #c9ddf21c;
+  color: #fff3da;
+}
+.winter-control:focus-visible { outline: 1px solid #d7c39c88; outline-offset: -2px; }
+.capsule-shake { color: #f1dfb9; }
+.shake-glyph { font-size: .88rem; color: #e8c783; transition: transform .35s ease; }
+.capsule-shake.is-shaking .shake-glyph { animation: glyph-spin .52s ease; }
+.capsule-shake.is-shaking { background: #e8c78328; color: #fff7e4; }
+
+.capsule-icon {
+  min-width: 39px;
+  padding: 0 10px;
+  letter-spacing: 0;
+  color: #ccd7e4;
+}
+.audio-glyph { font-size: 1.02rem; line-height: 1; }
+.camera-svg { display: block; opacity: .9; }
+.capsule-icon[aria-pressed="true"] {
+  background: #e5c38228;
+  color: #ffe8b4;
+  box-shadow: inset 0 0 10px #e5c38226;
+}
+.capsule-icon[aria-pressed="true"] .audio-glyph { animation: note-pulse 2.2s ease-in-out infinite; }
+
+.dock-chevron {
+  width: 6px;
+  height: 6px;
+  margin-top: 2px;
+  border: solid currentColor;
+  border-width: 1.2px 0 0 1.2px;
+  opacity: .72;
+  transform: rotate(45deg);
+  transition: transform .24s ease, margin-top .24s ease;
+}
+.capsule-menu[aria-expanded="true"] .dock-chevron {
+  margin-top: -2px;
+  transform: rotate(225deg);
+}
+
+#winter-drawer {
+  pointer-events: auto;
+  width: min(344px, calc(100vw - 24px));
+  max-height: calc(100dvh - 96px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 13px 13px 11px;
+  border: 1px solid #d0dfed34;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #102036e8, #0a1627f0);
+  box-shadow: 0 18px 44px #03091378, inset 0 1px 0 #ffffff18;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: drawer-rise .24s cubic-bezier(.22, 1, .36, 1) both;
+}
+#winter-drawer[hidden] { display: none; }
+#winter-drawer::-webkit-scrollbar { width: 4px; }
+#winter-drawer::-webkit-scrollbar-thumb { background: #c7d6e32e; border-radius: 4px; }
+
+.dock-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dock-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .73rem;
+  letter-spacing: .16em;
+  color: #b7c8da;
+  padding: 0 2px;
+}
+.dock-mini-toggle {
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid #c7d6e32b;
+  border-radius: 999px;
+  background: #ffffff08;
+  color: #cbd7e4;
+  font: inherit;
+  font-size: .71rem;
+  letter-spacing: .10em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-mini-toggle:hover { background: #c7daf01e; color: #fff4df; }
+.dock-mini-toggle[aria-pressed="true"] {
+  background: #e5c38226;
+  border-color: #e5c38282;
+  color: #ffe8b8;
+}
+
+.dock-pills {
+  display: grid;
+  gap: 5px;
+}
+.dock-pills-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dock-pills-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dock-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.dock-pills button {
+  min-height: 36px;
+  padding: 0 4px;
+  border: 1px solid #c7d6e31e;
+  border-radius: 10px;
+  background: #ffffff07;
+  color: #dce4ee;
+  font: 400 .76rem/1 "Songti SC", "STSong", SimSun, "Noto Serif CJK SC", "PingFang SC", system-ui, serif;
+  letter-spacing: .06em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-pills button:hover { background: #c7daf01e; color: #fff6e6; }
+.dock-pills button[aria-pressed="true"] {
+  background: #e5c38226;
+  border-color: #e5c38285;
+  color: #ffebc2;
+  box-shadow: inset 0 0 12px #e5c3821c;
+}
+.dock-pills button:focus-visible,
+.dock-mini-toggle:focus-visible,
+.dock-action-btn:focus-visible,
+.dock-collapse-btn:focus-visible,
+.dock-input:focus-visible {
+  outline: 1px solid #dfc596;
+  outline-offset: 1px;
+}
+
+.dock-action-btn {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 9px;
+  border: 1px solid #c7d6e324;
+  border-radius: 10px;
+  background: #ffffff08;
+  color: #dce3ec;
+  font: 400 .76rem/1 "Songti SC", "STSong", SimSun, "Noto Serif CJK SC", "PingFang SC", system-ui, serif;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-action-btn[hidden] { display: none; }
+.dock-action-btn:hover { background: #c7daf01e; color: #fff4df; }
+.dock-action-btn[aria-pressed="true"] {
+  background: #e5c38226;
+  border-color: #e5c38282;
+  color: #ffe8b8;
+}
+.dock-wish-btn { color: #f1e3c4; }
+.wish-glyph { color: #f0cf8e; font-size: .88rem; }
+.dock-wish-btn.is-pulsing { background: #e5c38234; border-color: #f0cf8ea8; color: #fff8e6; }
+
+.dock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid #b5c6d880;
+  transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.dock-action-btn[aria-pressed="true"] .dock-dot {
+  background: #f0cf8e;
+  border-color: #f0cf8e;
+  box-shadow: 0 0 6px #f0cf8e99;
+}
+
+.dock-blessing-wrap {
+  padding-top: 6px;
+  border-top: 1px solid #c7d6e31a;
+}
+.dock-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #d6c5a1;
+  font: 400 .75rem/1 "Songti SC", "STSong", SimSun, "Noto Serif CJK SC", "PingFang SC", system-ui, serif;
+  letter-spacing: .12em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.dock-collapse-btn:hover { color: #fff1d2; }
+.dock-subchevron {
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.2px 1.2px 0;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+  opacity: .75;
+}
+.dock-collapse-btn[aria-expanded="true"] .dock-subchevron {
+  transform: rotate(-135deg);
+}
+#winter-blessing-panel,
+#winter-wish-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+#winter-blessing-panel[hidden],
+#winter-wish-panel[hidden] { display: none; }
+.dock-wish-row {
+  display: flex;
+  gap: 6px;
+}
+.dock-wish-send {
+  flex: 0 0 auto;
+  padding: 0 14px;
+}
+.dock-input {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #c7d6e32c;
+  border-radius: 9px;
+  background: #07111fb8;
+  color: #f4ebd8;
+  font: 400 14px/1.3 "Songti SC", "STSong", "PingFang SC", system-ui, serif;
+  letter-spacing: .06em;
+  outline: none;
+}
+.dock-input::placeholder { color: #95abc099; }
+.dock-share-btn {
+  background: #e5c38222;
+  border-color: #e5c38266;
+  color: #ffe8b8;
+}
+.dock-share-btn:hover { background: #e5c38236; }
+
+.dock-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 7px;
+  border-top: 1px solid #c7d6e31d;
+}
+.replay-arrow { font: 400 1rem/1 Georgia, serif; opacity: .78; }
+
+.dock-hint {
+  margin: -2px 2px 0;
+  font-size: .71rem;
+  line-height: 1.45;
+  letter-spacing: .06em;
+  color: #c8d7e6c4;
+  text-align: center;
+}
+.dock-hint[data-status="active"] { color: #f0d7a2d9; }
+
+/* Postcard Preview Modal (WeChat long-press save friendly) */
+#winter-postcard-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: #040b16c8;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: controls-appear .24s ease both;
+}
+#winter-postcard-modal[hidden] { display: none; }
+.postcard-dialog {
+  width: min(92vw, 580px);
+  max-height: calc(100dvh - 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e5c38240;
+  border-radius: 18px;
+  background: #0b172aeb;
+  box-shadow: 0 24px 60px #020710a8;
+  font-family: "Songti SC", "STSong", SimSun, "PingFang SC", serif;
+}
+#winter-postcard-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 170px);
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 12px 32px #02071080;
+  -webkit-touch-callout: default;
+}
+.postcard-tip {
+  margin: 0;
+  font-size: .76rem;
+  letter-spacing: .10em;
+  color: #d6cbb5c2;
+  text-align: center;
+}
+.postcard-actions {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  #winter-dock {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    align-items: center;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  #winter-drawer {
+    width: min(352px, 100%);
+  }
+  .winter-control {
+    min-height: 42px;
+    padding: 0 12px;
+  }
+  .capsule-icon {
+    min-width: 40px;
+    padding: 0 9px;
+  }
+  .dock-pills button,
+  .dock-action-btn {
+    min-height: 38px;
+  }
+  .dock-input {
+    font-size: 16px;
+  }
+}
+
+@keyframes controls-appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes drawer-rise { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes glyph-spin { 0% { transform: rotate(0deg) scale(1); } 45% { transform: rotate(180deg) scale(1.28); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes note-pulse { 0%, 100% { transform: scale(1); opacity: .92; } 50% { transform: scale(1.16); opacity: 1; } }
+@keyframes wish-float {
+  0% { opacity: 0; transform: translate(-50%, 18px); }
+  14% { opacity: 1; transform: translate(-50%, 0); }
+  78% { opacity: .95; transform: translate(-50%, -18px); }
+  100% { opacity: 0; transform: translate(-50%, -34px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .winter-control, #winter-dock:not([hidden]), #winter-drawer, #winter-ambient-hud,
+  .capsule-shake.is-shaking .shake-glyph, .capsule-icon[aria-pressed="true"] .audio-glyph,
+  #winter-wish-banner.is-floating {
+    animation: none;
+    transition: none;
+  }
+}

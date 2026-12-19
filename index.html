@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060f1c" />
+    <meta name="description" content="A small winter world, held in glass. An interactive three-dimensional Christmas snow globe." />
+    <link rel="icon" type="image/svg+xml" href="/snowflake.svg" />
+    <title>Snow Globe · Winter Dream</title>
+  </head>
+  <body>
+    <main id="world" aria-label="拖动雪景可绕水晶球一整圈，上下拖动可改变观看高度。拖动玻璃还能转动球内村庄，滚轮或双指缩放，双指同时轻点回到正面，双击球体扬雪，点击树、小屋、小雪人、小火车或背面黄铜发条互动。">
+      <canvas id="scene" tabindex="0" aria-label="三维圣诞水晶球。左右方向键环视，上下方向键升降镜头，加减键缩放，1到6键切换机位，L键切换树灯效，R键自动环绕，M键召唤流星雨，B键开关八音盒，P键拍摄明信片，Z键纯享桌摆，Home回到正面，空格摇晃，T点亮树灯，H点亮小屋。"></canvas>
+      <button id="winter-intro" type="button" aria-label="轻触开启圣诞水晶球" hidden>
+        <span class="intro-greeting" aria-hidden="true">Merry Christmas</span>
+        <span class="intro-signature" aria-hidden="true" hidden></span>
+      </button>
+
+      <aside id="winter-ambient-hud" aria-label="冬夜时刻与圣诞倒计时" hidden>
+        <div class="hud-time">20:00</div>
+        <div class="hud-meta">
+          <span class="hud-countdown"></span>
+          <span class="hud-sep" aria-hidden="true">·</span>
+          <span class="hud-temp"></span>
+        </div>
+      </aside>
+
+      <div id="winter-wish-banner" role="status" aria-live="polite" hidden></div>
+
+      <button id="winter-zen-exit" type="button" aria-label="退出纯享桌摆模式" hidden>退出纯享</button>
+
+      <aside id="winter-dock" data-open="false" aria-label="雪夜控制台" hidden>
+        <section id="winter-drawer" aria-label="场景与机位设置" hidden>
+          <div class="dock-section">
+            <div class="dock-heading">
+              <span>光影氛围</span>
+              <button id="winter-star-mode" class="dock-mini-toggle" type="button" aria-pressed="true">星空·星河星座</button>
+            </div>
+            <div class="dock-pills dock-pills-4" role="group" aria-label="光影氛围主题">
+              <button type="button" data-theme="polar" aria-pressed="true">极夜蓝调</button>
+              <button type="button" data-theme="aurora" aria-pressed="false">极光幻紫</button>
+              <button type="button" data-theme="hearth" aria-pressed="false">暖金炉火</button>
+              <button type="button" data-theme="dawn" aria-pressed="false">粉雪黎明</button>
+            </div>
+          </div>
+
+          <div class="dock-section">
+            <div class="dock-heading">
+              <span>视角机位</span>
+              <button id="winter-auto-orbit" class="dock-mini-toggle" type="button" aria-pressed="false">自动环绕</button>
+            </div>
+            <div class="dock-pills dock-pills-3" role="group" aria-label="视角机位">
+              <button type="button" data-preset="overview" aria-pressed="true">全景</button>
+              <button type="button" data-preset="tree" aria-pressed="false">圣诞树</button>
+              <button type="button" data-preset="cottage" aria-pressed="false">小屋</button>
+              <button type="button" data-preset="train" aria-pressed="false">小火车</button>
+              <button type="button" data-preset="pedestal" aria-pressed="false">底座铭牌</button>
+              <button type="button" data-preset="aurora" aria-pressed="false">极光仰视</button>
+            </div>
+            <button type="button" class="dock-action-btn dock-wide-preset" data-preset="courtyard" aria-pressed="false">✦ 冬夜庭院广角（大树 · 白鹿 · 街灯）</button>
+          </div>
+
+          <div class="dock-section">
+            <div class="dock-heading">
+              <span>树灯与微缩动态</span>
+              <button id="winter-house-light" class="dock-mini-toggle" type="button" aria-pressed="false">小屋暖灯</button>
+            </div>
+            <div class="dock-pills dock-pills-3" role="group" aria-label="圣诞树灯效">
+              <button type="button" data-light="steady" aria-pressed="true">柔暖常亮</button>
+              <button type="button" data-light="breathe" aria-pressed="false">星夜呼吸</button>
+              <button type="button" data-light="chase" aria-pressed="false">螺旋流光</button>
+            </div>
+            <div class="dock-row-2">
+              <button id="winter-train-toggle" class="dock-action-btn" type="button" aria-pressed="true">
+                <span class="dock-dot" aria-hidden="true"></span>
+                <span class="train-label">小火车行驶中</span>
+              </button>
+              <button id="winter-meteor-shower" class="dock-action-btn dock-wish-btn" type="button">
+                <span class="wish-glyph" aria-hidden="true">✧</span>许愿流星雨
+              </button>
+            </div>
+            <div class="dock-row-2">
+              <button id="winter-grand-tree-btn" class="dock-action-btn" type="button" aria-pressed="false">
+                <span class="dock-dot" aria-hidden="true"></span>
+                <span class="grand-tree-label">蓝杉·暖金常亮</span>
+              </button>
+              <button id="winter-street-lamp-btn" class="dock-action-btn" type="button" aria-pressed="true">
+                <span class="dock-dot" aria-hidden="true"></span>
+                <span class="street-lamp-label">街灯·暖琥珀</span>
+              </button>
+            </div>
+            <button id="winter-fireworks-btn" class="dock-action-btn dock-wish-btn dock-wide-preset" type="button">
+              <span class="wish-glyph" aria-hidden="true">✦</span>绽放圣诞夜空烟花秀
+            </button>
+          </div>
+
+          <div class="dock-section">
+            <div class="dock-heading">
+              <span>雪夜天气</span>
+            </div>
+            <div class="dock-pills dock-pills-3" role="group" aria-label="天气模式">
+              <button type="button" data-weather="light" aria-pressed="true">轻雪</button>
+              <button type="button" data-weather="heavy" aria-pressed="false">大雪</button>
+              <button type="button" data-weather="blizzard" aria-pressed="false">暴风雪</button>
+            </div>
+          </div>
+
+          <div class="dock-section">
+            <div class="dock-heading">
+              <span>圣诞八音盒</span>
+              <button id="winter-ambience-toggle" class="dock-mini-toggle" type="button" aria-pressed="true">雪夜风声</button>
+            </div>
+            <div class="dock-pills dock-pills-3" role="group" aria-label="八音盒曲目">
+              <button type="button" data-song="silent-night" aria-pressed="false">平安夜</button>
+              <button type="button" data-song="jingle-bells" aria-pressed="false">铃儿响叮当</button>
+              <button type="button" data-song="wish-christmas" aria-pressed="false">圣诞快乐</button>
+            </div>
+          </div>
+
+          <div class="dock-section dock-blessing-wrap">
+            <button id="winter-wish-toggle" class="dock-collapse-btn" type="button" aria-expanded="false" aria-controls="winter-wish-panel">
+              <span>✦ 放飞星愿光球</span>
+              <span class="dock-subchevron" aria-hidden="true"></span>
+            </button>
+            <div id="winter-wish-panel" hidden>
+              <div class="dock-wish-row">
+                <input id="winter-wish-input" class="dock-input" type="text" maxlength="28" placeholder="写下一句冬夜心愿（可留空）" aria-label="冬夜心愿" />
+                <button id="winter-wish-send" class="dock-action-btn dock-share-btn dock-wish-send" type="button">放飞</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dock-section dock-blessing-wrap">
+            <button id="winter-blessing-toggle" class="dock-collapse-btn" type="button" aria-expanded="false" aria-controls="winter-blessing-panel">
+              <span>定制底座铭牌与分享祝福</span>
+              <span class="dock-subchevron" aria-hidden="true"></span>
+            </button>
+            <div id="winter-blessing-panel" hidden>
+              <input id="winter-msg-input" class="dock-input" type="text" maxlength="24" placeholder="铭牌祝福语（如：平安喜乐）" aria-label="自定义祝福语" />
+              <input id="winter-sig-input" class="dock-input" type="text" maxlength="16" placeholder="落款署名（选填，如：你的名字）" aria-label="自定义署名" />
+              <button id="winter-share-copy" class="dock-action-btn dock-share-btn" type="button">复制专属祝福链接</button>
+              <p id="winter-share-status" class="dock-hint" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+
+          <div class="dock-footer dock-footer-grid">
+            <button id="winter-hud-toggle" class="dock-action-btn" type="button" aria-pressed="false">
+              <span class="dock-dot" aria-hidden="true"></span>冬夜浮标
+            </button>
+            <button id="winter-zen-toggle" class="dock-action-btn" type="button">纯享桌摆</button>
+            <button id="winter-motion-toggle" class="dock-action-btn" type="button" aria-pressed="false">
+              <span class="dock-dot" aria-hidden="true"></span>摇一摇
+            </button>
+            <button id="winter-replay" class="dock-action-btn" type="button" aria-label="再入雪夜，重看开场" hidden>
+              <span aria-hidden="true" class="replay-arrow">↺</span>重看开场
+            </button>
+          </div>
+          <p id="winter-motion-hint" class="dock-hint" role="status" aria-live="polite" hidden></p>
+        </section>
+
+        <div id="winter-capsule">
+          <button id="winter-shake" class="winter-control capsule-shake" type="button" aria-label="轻摇水晶球扬雪">
+            <span class="shake-glyph" aria-hidden="true">✦</span>摇雪
+          </button>
+          <span class="capsule-divider" aria-hidden="true"></span>
+          <button id="winter-audio-toggle" class="winter-control capsule-icon" type="button" aria-pressed="false" aria-label="播放圣诞八音盒">
+            <span class="audio-glyph" aria-hidden="true">♪</span>
+          </button>
+          <span class="capsule-divider" aria-hidden="true"></span>
+          <button id="winter-postcard-btn" class="winter-control capsule-icon" type="button" aria-label="拍摄高清圣诞明信片">
+            <svg class="camera-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.2-1.8a1.5 1.5 0 0 1 1.2-.7h2.2a1.5 1.5 0 0 1 1.2.7L15.5 6h2A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/>
+              <circle cx="12" cy="12.8" r="3.2"/>
+            </svg>
+          </button>
+          <span class="capsule-divider" aria-hidden="true"></span>
+          <button id="winter-menu-toggle" class="winter-control capsule-menu" type="button" aria-label="展开或收起雪夜控制台" aria-controls="winter-drawer" aria-expanded="false">
+            <span>冬夜设置</span>
+            <span class="dock-chevron" aria-hidden="true"></span>
+          </button>
+        </div>
+      </aside>
+
+      <div id="winter-postcard-modal" role="dialog" aria-modal="true" aria-label="圣诞明信片预览" hidden>
+        <div class="postcard-dialog">
+          <img id="winter-postcard-img" alt="圣诞水晶球高清明信片" />
+          <p class="postcard-tip">手机微信可直接长按明信片保存到相册</p>
+          <div class="postcard-actions">
+            <button id="winter-postcard-download" class="dock-action-btn dock-share-btn" type="button">下载高清 PNG</button>
+            <button id="winter-postcard-close" class="dock-action-btn" type="button">关闭</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="fallback" role="alert" hidden>这个冬日小世界需要支持 WebGL 2 的浏览器。请启用硬件加速后重试。</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
