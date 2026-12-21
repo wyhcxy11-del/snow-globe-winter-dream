@@ -1,40 +1,41 @@
-# Snow Globe · Winter Dream（冬夜幻梦 3D 圣诞水晶球）
+# Snow Globe · Winter Dream
 
-一座由 **Three.js + WebGL 2** 全程序化构建的 360° 极夜圣诞水晶球与雪地庭院。从球内微缩村庄、飞驰的蒸汽小火车与驯鹿雪橇，到球外高耸的广场级极地蓝杉、冬夜白鹿、维多利亚复古街灯、360° 银河星座、写实 3D 摄影级冷月与 3D 圣诞烟花秀，全部几何、材质、体积雪雾与八音盒音色均由代码实时生成。
+A 360° interactive Christmas snow globe and polar winter courtyard built procedurally with **Three.js + WebGL 2**. From the glowing miniature village, looping steam express, and flying Santa sleigh inside the handblown glass dome, to the towering polar blue-spruce tree, frost-white winter stag, Victorian gas street lamp, 360° Milky Way & winter constellations, ray-traced 3D moon, and 3D sky fireworks outside — every piece of geometry, PBR material, volumetric snow mist, and Swiss music-box chime is synthesized in real time by code.
 
-> **在线预览（支持桌面端与手机微信直接打开）**：https://html.cafe/xa1eed477
+> **Live Demo (GitHub Pages):** https://wyhcxy11-del.github.io/snow-globe-winter-dream/  
+> **Fast Mirror (Mobile / WeChat friendly):** https://html.cafe/xa1eed477
 
-![Snow Globe · Winter Dream 全景实景：巨型极地蓝杉、水晶球、写实 3D 冷月、银河星座与维多利亚复古街灯](docs/preview.png)
+![Snow Globe · Winter Dream panoramic view featuring the monumental polar blue-spruce tree, handblown glass snow globe, 3D ray-traced moon, Milky Way constellations, and Victorian street lamp](docs/preview.png)
 
-![3D 圣诞夜空烟花秀与玻璃球实时折射](docs/preview-fireworks.png)
+![3D Christmas sky fireworks blooming behind the starry sky and refracting through the snow globe glass](docs/preview-fireworks.png)
 
-## 亮点特性
+## Highlights
 
-- **开屏霜窗与 3D 雪花冰晶转场**：首次进入展现凝结冰晶的冬夜霜窗与定制祝福语，轻触后霜花温柔融开、3D 雪花冰晶飞落雪地红丝带。
-- **球内 360° 微缩生态**：
-  - 11 层全立体针叶圣诞树（常亮 / 呼吸 / 螺旋流光三档灯效）、石砌暖灯小屋（烟囱柔和炊烟）、门前挥手小雪人、三节式环轨蒸汽小火车、高空盘旋的圣诞老人驯鹿雪橇；
-  - 胡桃木浮雕底座正面配有**弧面阴刻黄铜铭牌**（支持自定义祝福语与署名），背面配有随音乐自转的**维多利亚黄铜发条**。
-- **室外冬夜雪地庭院与全套可点击彩蛋**：
-  - **巨型极地蓝杉圣诞树**：14 层银蓝冷杉、红金丝绒垂幔、欧式泪滴挂坠、枝头复古烛灯、3D 摩拉维亚八角星与 6 件覆雪礼盒——点击树身切换 4 态灯效（含专属「极光华彩」）并触发星尘雪瀑；点击树顶八角星召唤许愿流星雨；点击礼盒弹性雀跃并抽取冬夜暖心短签；
-  - **维多利亚复古街灯**：点击切换「暖琥珀 / 壁炉炽焰 / 月白冰蓝 / 静夜熄灯」4 档煤气灯，冬青花环随点击与风雪摆动，前景雪坡光池实时变色；
-  - **冬夜白鹿**：点击优雅低首致意并响起驯鹿铜铃声。
-- **360° 极夜天穹与 3D 圣诞烟花秀**：
-  - 程序化 360° 银河星云带与暗尘裂谷、`5,200` 颗多色温闪烁繁星、冬季经典星座（仙后座、猎户座、北斗七星、天鹅座）、3D 球面光线追踪写实冷月、极光幕帘；
-  - 一键绽放多色 **3D 圣诞夜空烟花秀**（礼花自然折射进玻璃球）与**许愿流星雨 / 星愿光球**。
-- **纯 WebAudio 瑞士八音盒、高清明信片与移动端优化**：
-  - 零外部音频文件实时合成《平安夜》《铃儿响叮当》《圣诞快乐》及雪夜风声与专属交互音效；
-  - 支持 4 套光影氛围主题、3 档天气（大雪/暴风雪下玻璃球边缘自动凝霜，轻触融霜）、一键拍摄高清圣诞明信片（微信端支持长按保存相册）、URL 专属祝福分享，以及移动端自适应减面提速。
+- **Frosted-Window Opening Ceremony**: Opens on a wintry frost-rimmed window with a customizable greeting and floating 3D ice crystal. Tap anywhere to melt the frost and glide into the 3D winter courtyard (replay anytime from the settings drawer).
+- **360° Miniature World Inside the Glass**:
+  - Layered 11-tier spruce Christmas tree (`steady` / `breathe` / `chase` light modes), stone cottage with warm hearth & curling chimney smoke, doorstep snowman that hops and waves on click, 3-car vintage steam train on a closed snow-rim track, and a high-flying Santa sleigh with galloping reindeer & stardust wake.
+  - Carved walnut pedestal featuring an **engraved antique-brass front plaque** (live customizable greeting & signature) and a spinning **Victorian brass wind-up key** on the back that toggles the music box.
+- **Interactive 360° Outdoor Winter Courtyard**:
+  - **Monumental Polar Blue-Spruce Tree**: 14-tier silver-blue fir draped in crimson & champagne velvet swags, European teardrop finials, branch-tip wax candles, 3D 8-point Moravian star, and 6 snow-dusted gift parcels. Click the tree to cycle 4 light modes (including a bespoke **Aurora** palette) with a bottom-to-top ignition wave and cascading starfall sparkles; click the Moravian star for a meteor shower ceremony; click the gifts for a celebratory bounce and winter fortune note.
+  - **Victorian Wrought-Iron Street Lamp**: Click (or press `K`) to cycle 4 gas-lamp modes (`Warm Amber` / `Hearth Glow` / `Moonlit Ice-Blue` / `Extinguished`), swinging the holly wreath with damped wind physics and dynamically tinting the snowfield light pool.
+  - **Frost-White Winter Stag**: Click for a courtly bow greeting, golden antler shimmer, and sleigh-bell chimes.
+- **360° Polar Sky, Ray-Traced Moon & 3D Fireworks**:
+  - Procedural 360° Milky Way galaxy band with dark dust rift, 5,200 spectral twinkling stars, 4 feathered winter constellations (Cassiopeia, Orion, Big Dipper, Cygnus), aurora curtains, and a physically ray-traced 3D lunar sphere with maria and crater relief along the terminator.
+  - Launch multi-shell **3D Christmas Fireworks** (`F`) that bloom across the starry sky and refract naturally through the glass dome, plus on-demand **Wish Meteor Showers** (`M`) and ascending **Golden Wish Orbs**.
+- **WebAudio Swiss Music Box, Postcards & Mobile Optimization**:
+  - Zero-dependency WebAudio synthesizer playing *Silent Night*, *Jingle Bells*, and *We Wish You a Merry Christmas*, plus weather-reactive winter wind ambience and bespoke interaction chimes.
+  - 4 damped lighting themes (`Polar Night`, `Aurora Violet`, `Warm Hearth`, `Rosy Dawn`), 3 weather modes (`Light Snow`, `Heavy Snow`, `Blizzard` — with crystalline glass rim frost that melts where tapped), one-click archival PNG **Christmas Postcard** capture, shareable URL greeting cards, and adaptive mobile LOD (~43% triangle reduction on mobile viewports).
 
-## 本地运行
+## Local Development
 
-需要 Node.js 22+ 与支持 WebGL 2 的现代浏览器：
+Requires **Node.js 22+** and a WebGL 2–capable browser:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-## 测试与构建
+## Testing & Building
 
 ```sh
 npm test
@@ -42,18 +43,30 @@ npm run build
 npm run preview
 ```
 
-仓库内置 6 套自动化测试（位于 `tests/`），覆盖体积雪雾渲染通道、360° 镜头交互、机位预设、光影主题、小火车与雪橇边界、室外庭院 Layer 1 拾取、星空银河、3D 烟花、玻璃凝霜与移动端 LOD 减负。构建产物 `dist/` 可直接部署到静态站点或 GitHub Pages。
+Includes 6 automated Node.js test suites under `tests/` covering the volumetric snow pass, 360° camera interaction, camera presets, lighting themes, miniature train & sleigh dome bounds, outdoor courtyard Layer-1 raycast picking, starry sky & constellations, 3D fireworks, glass frost, and mobile LOD. Production builds output to `dist/` and deploy automatically to GitHub Pages via `.github/workflows/deploy.yml`.
 
-## 快捷操控速查
+## Controls & Shortcuts
 
-- **鼠标 / 触屏**：拖拽背景 360° 环视，拖拽玻璃球同步转动球内微缩村庄，滚轮或双指缩放，双击玻璃球（或手机摇一摇）扬雪，点击球内外 10 处物件触发独立互动，双指轻点或 `Home` 键回正面全景。
-- **快捷键**：`1`–`7` 切换视角机位 · `Space` 摇雪 · `F` 圣诞烟花秀 · `M` 许愿流星雨 · `S` 星空模式 · `K` 街灯模式 · `G` 礼盒抽签 · `L` 树灯效 · `B` 八音盒 · `R` 自动环绕 · `P` 拍摄明信片 · `Z` 纯享桌摆。
+- **Mouse / Touch**: Drag sky or snow to orbit 360°; drag the glass dome to turn both camera and miniature village; scroll or pinch to zoom; double-click/double-tap glass (or shake on mobile) to trigger a snowstorm; click any of the 10 interactive 3D props inside or outside the globe; two-finger tap or press `Home` to reset to front overview.
+- **Keyboard Shortcuts**:
+  - `1`–`7` Switch camera presets (`1` Overview · `2` Tree · `3` Cottage · `4` Train · `5` Pedestal · `6` Aurora Sky · `7` Wide Courtyard)
+  - `Space` Shake snow globe · `F` 3D Fireworks · `M` Wish Meteor Shower · `S` Starry Sky Mode
+  - `K` Street Lamp Mode · `G` Gift Box Fortune · `L` Tree Light Mode · `T` / `H` Tree / Cottage Glow
+  - `B` Music Box · `R` Auto-Orbit · `P` Capture Postcard · `Z` Zen Display Mode · `Home` Reset View
 
-## 目录结构与致谢
+## URL Greeting Card Parameters
 
-- `src/main.js`：主场景编排与渲染管线
-- `src/components/`：水晶球、圣诞树、小屋、小火车、雪橇、雪人、底座铭牌/发条、室外蓝杉、白鹿、维多利亚街灯与雪地
-- `src/systems/`：体积雪雾、极光、360° 银河星空与星座、3D 烟花、流星雨、星愿光球、WebAudio 八音盒、明信片拍照与极简磨砂控制台
-- `tests/`：6 套 Node.js 自动化测试
+Personalize and share a custom snow globe link using query parameters:
 
-物理材质、灯光与后处理基础参考了 [threejs-skills](https://github.com/CloudAI-X/threejs-skills)。构建产物包含 [Three.js 的 MIT 许可证](public/three-LICENSE.txt)。
+```text
+https://wyhcxy11-del.github.io/snow-globe-winter-dream/?msg=Merry+Christmas&from=Your+Name&theme=aurora&light=chase&weather=light
+```
+
+## Project Structure & Credits
+
+- `src/main.js` — Scene orchestration, post-processing pipeline, and UI state binding
+- `src/components/` — Glass dome, interior & exterior Christmas trees, cottage, miniature train, Santa sleigh, snowman, walnut pedestal, brass plaque, wind-up key, winter stag, Victorian street lamp, and sculpted snowfield
+- `src/systems/` — Volumetric snow mist, aurora, Milky Way & constellations, 3D fireworks, shooting stars, wish orbs, WebAudio music box, postcard capture, and collapsible frosted-glass control dock
+- `tests/` — 6 automated verification suites
+
+Foundational physically-based materials, lighting, and post-processing patterns draw inspiration from [threejs-skills](https://github.com/CloudAI-X/threejs-skills). Builds include the [Three.js MIT License](public/three-LICENSE.txt).
